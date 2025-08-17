@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# environment
+.env
+.env.*
+
+# logs
+logs/
+*.log
+*-debug.log*
+lerna-debug.log*
+
+# editors & IDE
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# system files
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# misc

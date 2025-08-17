@@ -1,0 +1,108 @@
+.editPage {
+display: flex;
+flex-direction: column;
+gap: 22px;
+width: 60%;
+align-self: center;
+max-width: 880px;
+box-sizing: border-box;
+}
+
+.avatarPreviewBox {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background-color: var(--grey-background);
+border-radius: 20px;
+padding: 16px;
+gap: 12px;
+}
+
+.userInfoBox {
+display: flex;
+gap: 16px;
+align-items: center;
+min-width: 0;
+}
+
+.userInfo {
+display: flex;
+flex-direction: column;
+gap: 9px;
+min-width: 0;
+}
+.userInfo p {
+margin: 0;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.userInfo textarea {
+resize: none;
+font-family: Roboto, sans-serif;
+}
+
+.avatarLabel {
+cursor: pointer;
+align-self: center;
+}
+
+.avatarImg {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+object-fit: cover;
+background: #e5e7eb;
+}
+
+/* inputs */
+.input,
+.textarea {
+width: 100%;
+padding: 0.8rem;
+font-size: 1rem;
+border: 1px solid #ccc;
+border-radius: 8px;
+outline: none;
+transition: border-color 120ms ease, box-shadow 120ms ease;
+background: #fff;
+color: #111827;
+}
+.input:focus,
+.textarea:focus {
+border-color: #a5b4fc;
+box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.textarea {
+min-height: 100px;
+resize: vertical;
+}
+
+.saveBtn {
+background-color: #007aff;
+color: white;
+padding: 0.8rem;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.captionCounter {
+position: absolute;
+bottom: 8px;
+right: 12px;
+font-size: 12px;
+color: #999;
+}
+
+/* адаптив */
+@media (max-width: 1100px) {
+.editPage { width: 72%; }
+}
+@media (max-width: 900px) {
+.editPage { width: 92%; }
+.avatarPreviewBox { flex-wrap: wrap; gap: 16px; }
+}

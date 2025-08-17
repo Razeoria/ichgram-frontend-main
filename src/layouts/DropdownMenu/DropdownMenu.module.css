@@ -1,0 +1,63 @@
+.overlay {
+  position: absolute;
+  inset: 0 0 0 250px; /* top/right/bottom/left */
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  backdrop-filter: saturate(120%) blur(2px);
+}
+
+@media (max-width: 960px) {
+  .overlay {
+    inset: 0; /* прилипает ко всему экрану на мобилках */
+  }
+}
+
+.panel {
+  background: #fff;
+  width: 360px;
+  max-width: 90%;
+  height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+
+  /* лёгкая анимация въезда справа */
+  transform: translateX(8px);
+  opacity: 0;
+  animation: slideIn 160ms ease forwards;
+}
+
+@keyframes slideIn {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* косметика скроллбара на поддерживаемых движках */
+@supports (scrollbar-width: thin) {
+  .panel { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+}
+.panel::-webkit-scrollbar { width: 10px; height: 10px; }
+.panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.panel::-webkit-scrollbar-track { background: transparent; }

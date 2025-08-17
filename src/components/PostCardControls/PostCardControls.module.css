@@ -1,0 +1,154 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 12px;
+  backdrop-filter: saturate(110%) blur(1px);
+}
+
+.sheet {
+  width: 340px;
+  max-width: calc(100% - 32px);
+  max-height: min(80vh, 560px);
+  background: #fff;
+  border-radius: 12px;
+  overflow: auto;
+  /* если много пунктов/текст */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+
+/* пункт меню */
+.item {
+  width: 100%;
+  display: block;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 15px;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.item:first-child {
+  border-top: 0;
+}
+
+.item:hover {
+  background: #fafafa;
+}
+
+.item:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: -2px;
+}
+
+.item:active {
+  background: #f3f4f6;
+}
+
+.danger {
+  color: #e11d48;
+  font-weight: 600;
+}
+
+/* заголовочная строка (если потребуется) */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* === Режим Edit === */
+.captionInput {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.captionInput:focus {
+  outline: 2px solid #c7d2fe;
+  outline-offset: -2px;
+}
+
+/* === Режим Delete === */
+.confirmationText {
+  padding: 18px 16px;
+  text-align: center;
+  font-size: 15px;
+  color: #111;
+}
+
+/* Кнопка «три точки» — чистый ресет + доступность */
+.kebabButton,
+button[aria-label="PostCard actions"] {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  background: none !important;
+}
+
+.kebabButton:hover,
+.kebabButton:active,
+.kebabButton:focus,
+.kebabButton:focus-visible,
+button[aria-label="PostCard actions"]:hover,
+button[aria-label="PostCard actions"]:active,
+button[aria-label="PostCard actions"]:focus,
+button[aria-label="PostCard actions"]:focus-visible {
+  background: none !important;
+  outline: 2px solid transparent;
+}
+
+.kebabButton:focus-visible,
+button[aria-label="PostCard actions"]:focus-visible {
+  outline: 2px solid #c7d2fe;
+}
+
+.kebabButton::-moz-focus-inner,
+button[aria-label="PostCard actions"]::-moz-focus-inner {
+  border: 0;
+}
+
+.kebabIcon,
+button[aria-label="PostCard actions"] svg {
+  display: block;
+  fill: currentColor;
+  font-size: 18px;
+  line-height: 1;
+  background: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  user-select: none;
+}
+
+/* уважение reduce-motion */
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

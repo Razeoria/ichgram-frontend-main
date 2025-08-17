@@ -1,0 +1,14 @@
+/* Основной контейнер */
+.page {
+min-height: calc(100vh - 120px);
+background: #f9fafb;
+padding: 16px;
+box-sizing: border-box;
+}
+
+/* Враппер для контента Explore */
+.content {
+max-width: 1200px;
+margin: 0 auto;
+}
+

@@ -1,0 +1,70 @@
+.postGrid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+}
+
+/* адаптив: 2 колонки на планшетах, 1 — на узких экранах */
+@media (max-width: 900px) {
+.postGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+.postGrid { grid-template-columns: 1fr; }
+}
+
+.postItem {
+width: 100%;
+aspect-ratio: 1 / 1;
+overflow: hidden;
+background-color: #eee;
+cursor: pointer;
+position: relative;
+border-radius: 6px;
+isolation: isolate; /* для безопасной тени/оверлеев */
+}
+
+/* скелетон-подложка до загрузки картинки */
+.postItem::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(90deg, #eee 25%, #f5f5f5 37%, #eee 63%);
+background-size: 400% 100%;
+animation: shimmer 1.2s ease-in-out infinite;
+z-index: 0;
+}
+@keyframes shimmer {
+0% { background-position: 100% 0; }
+100% { background-position: 0 0; }
+}
+
+.postItem img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transform: scale(1);
+transition: transform 160ms ease, opacity 160ms ease;
+position: relative;
+z-index: 1;
+}
+
+/* скрываем скелетон, когда картинка отрисована */
+.postItem img[data-loaded="true"] ~ .skeleton,
+.postItem img[data-loaded="true"] + .skeleton {
+display: none;
+}
+
+/* hover/фокус — лёгкий zoom, доступные фокусы */
+.postItem:hover img { transform: scale(1.02); }
+.postItem a:focus-visible {
+outline: 2px solid #c7d2fe;
+outline-offset: 2px;
+border-radius: 6px;
+}
+
+/* уважение reduce-motion */
+@media (prefers-reduced-motion: reduce) {
+.postItem img { transition: none; }
+.postItem::before { animation: none; }
+}

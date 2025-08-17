@@ -1,0 +1,75 @@
+.sidenav { 
+width: var(--sidenav-width, 260px);
+box-sizing: border-box;
+height: 100vh;
+padding: 20px;
+background-color: #fff;
+border-right: 1px solid #dbdbdb;
+display: flex;
+flex-direction: column;
+}
+
+/* поддержка реальной высоты на мобильных */
+@supports (height: 100dvh) {
+.sidenav { height: 100dvh; }
+}
+
+.logoWrapper { margin-bottom: 30px; }
+.logo {
+width: 120px;
+height: auto;
+display: block;
+user-select: none;
+-webkit-user-drag: none;
+}
+
+.nav {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.navItem {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 6px 8px;
+border-radius: 8px;
+color: #000;
+text-decoration: none;
+font-size: 16px;
+font-weight: 600;
+transition: background-color 120ms ease, color 120ms ease;
+}
+.navItem:hover {
+background-color: rgba(0, 0, 0, 0.06);
+color: #000;
+}
+.navItem:focus-visible {
+outline: 2px solid #c7d2fe;
+outline-offset: 2px;
+}
+/* активный пункт — без отдельного класса: через aria-current */
+.navItem[aria-current="page"] {
+background-color: rgba(0, 0, 0, 0.08);
+}
+
+.icon,
+.avatarIcon {
+width: 28px;
+height: 28px;
+flex-shrink: 0;
+display: block;
+}
+.avatarIcon {
+border-radius: 50%;
+object-fit: cover;
+}
+
+.navItem:last-child { margin-top: 40px; }
+
+.logoutWrapper {
+margin-top: auto;
+width: 100%;
+padding: 16px 0 0;
+}

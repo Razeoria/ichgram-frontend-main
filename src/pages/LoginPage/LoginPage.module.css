@@ -1,0 +1,17 @@
+/* LoginPage.module.css */
+/* Базовая обертка страницы авторизации */
+.page {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh; /* растянуть на весь экран */
+background-color: #fafafa; /* светлый фон */
+}
+
+/* Контентный контейнер */
+.container {
+max-width: 400px;
+width: 100%;
+padding: 16px;
+}

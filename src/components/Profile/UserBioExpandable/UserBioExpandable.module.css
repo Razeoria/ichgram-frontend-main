@@ -1,0 +1,25 @@
+.bioText {
+font-size: 14px;
+line-height: 1.4;
+color: #222;
+margin: 0;
+white-space: pre-wrap;
+}
+
+.clamped {
+display: -webkit-box;
+-webkit-box-orient: vertical;
+-webkit-line-clamp: 5; /* примерно на 110 символов */
+line-clamp: 5;
+overflow: hidden;
+}
+
+.toggleButton {
+background: none;
+border: none;
+color: var(--grey-text);
+cursor: pointer;
+padding: 0 4px;
+font-size: 14px;
+font-family: inherit;
+}

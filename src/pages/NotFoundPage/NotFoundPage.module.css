@@ -1,0 +1,62 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #fff;
+}
+
+.notFoundContainer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 44px;
+    max-width: 1000px;
+}
+
+.imageSection {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.previewImage {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.notFoundText {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notFoundText h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.notFoundParagraph {
+    color: var(--grey-text);
+    font-size: var(--bigger-font-size);
+    font-weight: 600;
+    line-height: 1.5;
+    max-width: 600px;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .notFoundContainer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .notFoundParagraph {
+        width: 100%;
+    }
+}

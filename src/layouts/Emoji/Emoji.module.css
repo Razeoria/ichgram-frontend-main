@@ -1,0 +1,50 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;                
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;          /* для hover/focus */
+  transition: background-color 120ms ease;
+}
+.iconButton:hover { background: rgba(17, 24, 39, 0.06); }
+.iconButton:focus-visible { outline: 2px solid #c7d2fe; outline-offset: 2px; }
+
+.iconButton img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.picker {
+  position: absolute;
+  bottom: 40px;               
+  right: 0;
+  z-index: 1000;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.12));
+}
+
+.customEmojiPicker {
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 12px;         /* слегка смягчаем углы */
+}
+
+/* скрываем шапку/футер стандартного плагина */
+.customEmojiPicker > div:first-child { display: none; }
+.customEmojiPicker > div:last-child  { display: none; }
+
+/* более тонкий скролл там, где поддерживается */
+@supports (scrollbar-width: thin) {
+  .customEmojiPicker { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+}
+.customEmojiPicker::-webkit-scrollbar { width: 10px; height: 10px; }
+.customEmojiPicker::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.customEmojiPicker::-webkit-scrollbar-track { background: transparent; }

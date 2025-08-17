@@ -1,0 +1,118 @@
+.subheading {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 6px 0 12px;
+  color: #111;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;           /* если список длинный, он прокручивается */
+  overflow-y: auto;
+}
+
+/* тонкие скроллы */
+@supports (scrollbar-width: thin) {
+  .list { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+}
+.list::-webkit-scrollbar { width: 10px; height: 10px; }
+.list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.list::-webkit-scrollbar-track { background: transparent; }
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 6px;
+  transition: background-color 120ms ease;
+}
+.notification:hover { background: #f8fafc; }
+.notification:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 2px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 32px;
+  background: #e5e7eb;
+}
+
+.text {
+  flex: 1 1 auto;
+  font-size: 14px;
+  color: #222;
+  line-height: 1.3;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.username { font-weight: 700; }
+
+.time {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 40px;
+  background: #e5e7eb;
+}
+
+.unread {
+  background: rgba(59, 130, 246, 0.06);
+  position: relative;
+}
+.unread::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+/* пустая строка */
+.emptyRow {
+  margin: 4px 0 12px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.markAllBtn {
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  color: #2563eb;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.markAllBtn:hover { text-decoration: underline; }
+.markAllBtn:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 2px;
+}
+
+/* уважение reduce-motion */
+@media (prefers-reduced-motion: reduce) {
+  .notification { transition: none; }
+}

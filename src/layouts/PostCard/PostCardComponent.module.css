@@ -1,0 +1,176 @@
+.post {
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5e7eb; /* подложка, когда нет аватарки */
+}
+
+.authorDetails {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.date {
+  color: var(--grey-text);
+  font-size: 12px;
+}
+
+/* кнопка Follow/Unfollow */
+.followBtn {
+  background: none;
+  border: none;
+  color: var(--button-main-blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* гибкий отступ до правого края (используется в JSX как .spacer) */
+.spacer {
+  margin-left: auto;
+  flex: 1 1 auto;
+}
+
+/* “три точки” */
+.kebabButton {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.kebabButton:hover { background: rgba(0,0,0,.06); }
+.kebabButton:focus-visible { outline: 2px solid #c7d2fe; outline-offset: 2px; }
+.kebabIcon { display: block; }
+
+/* MEDIA */
+.imageWrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* квадрат */
+  overflow: hidden;
+  position: relative;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.icon {
+  font-size: 20px;
+  height: inherit;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  height: 24px;
+}
+
+/* META */
+.likes {
+  padding: 10px 0; /* фикс: было '10 0px' */
+  font-weight: 700;
+}
+
+/* подпись */
+.caption {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.captionAuthor {
+  margin-right: 6px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* максимум 2 строки текста подписи; длинные слова не рвут сетку */
+.captionText {
+  display: -webkit-box;         
+  display: box;                 
+  -webkit-box-orient: vertical; 
+  box-orient: vertical;         
+  -webkit-line-clamp: 2;        
+  line-clamp: 2;                
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+
+/* комментарии */
+.comment {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.more {
+  color: gray;
+  font-style: italic;
+  margin-left: 4px;
+}
+
+/* блок с лайками, подписью и ссылкой "View all…" фиксированной высоты */
+.metaBlock {
+  display: grid;
+  grid-template-rows: auto auto 20px; /* третья строка — стабильная высота */
+  row-gap: 6px;
+}
+
+/* строка-резерв под "View all comments" */
+.viewRow {
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* ссылка "View all comments" */
+.viewAll {
+  font-size: 14px;
+  color: #6b7280; /* gray-500 */
+  text-decoration: none;
+  cursor: pointer;
+}
+.viewAll:hover { text-decoration: underline; }
+
+/* заглушка, когда ссылки нет — сохраняет высоту строки */
+.viewAllPlaceholder {
+  display: block;
+  height: 20px;
+}

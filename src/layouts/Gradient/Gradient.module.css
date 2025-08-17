@@ -1,0 +1,39 @@
+.avatarWrapper {
+  --ga-size: 60px;
+  --ga-border: 2px;
+  --ga-spacer: 2px;
+
+  width: var(--ga-size);
+  height: var(--ga-size);
+  padding: var(--ga-border);
+
+  border-radius: 50%;
+  background: var(--ga-bg, linear-gradient(40deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.avatarInner {
+  width: calc(var(--ga-size) - var(--ga-border) * 2);
+  height: calc(var(--ga-size) - var(--ga-border) * 2);
+  padding: var(--ga-spacer);
+
+  background: var(--ga-inner, #ffffff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.avatarImage {
+  width: calc(100% - var(--ga-spacer) * 2);
+  height: calc(100% - var(--ga-spacer) * 2);
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  background: #e5e7eb; /* подложка если картинка грузится */
+}

@@ -1,0 +1,22 @@
+.pageContainer {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+text-align: center;
+}
+
+.linkButton {
+margin-top: 1.5rem;
+padding: 0.75rem 1.5rem;
+background-color: #007bff;
+color: #fff;
+border-radius: 6px;
+text-decoration: none;
+transition: background-color 0.2s ease-in-out;
+}
+
+.linkButton:hover {
+background-color: #0056b3;
+}

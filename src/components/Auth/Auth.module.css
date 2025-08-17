@@ -1,0 +1,177 @@
+.container {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;            /* занимает экран по высоте */
+border-radius: 1px;           
+padding: 24px;                /* чуть воздуха на маленьких экранах */
+box-sizing: border-box;
+gap: 32px;                    /* ровный зазор между секциями */
+}
+
+/* секция с картинкой справа */
+.imageSection {
+display: flex;
+justify-content: flex-end;
+padding-right: 2rem;
+}
+
+/* картинка не «прыгает» и сжимается на мобилках */
+.previewImage {
+max-height: 600px;
+max-width: min(46vw, 520px);
+width: 100%;
+height: auto;
+object-fit: contain;
+}
+
+/* форма слева/справа — узкая колонка */
+.formSection {
+flex: 1 1 390px;
+max-width: 390px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+position: relative;
+min-width: 280px;             /* не схлопывается совсем */
+}
+
+.card {
+background-color: #fff;
+border: 1px solid #dbdbdb;
+padding: 30px 40px;
+text-align: center;
+border-radius: 8px;           
+}
+
+.logo {
+font-family: 'Billabong', cursive;
+font-size: 40px;
+line-height: 1;               /* убираем лишние отступы */
+}
+
+/* форма и поля */
+.form {
+display: flex;
+flex-direction: column;
+gap: 20px;                    
+margin-top: 20px;
+}
+.formfields {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+/* разделитель */
+.separatorContainer {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 10px 0;
+}
+.separator {
+flex: 1 1 auto;
+height: 1px;
+background-color: var(--separator-grey-color);
+}
+.orText {
+color: #8e8e8e;
+font-weight: 600;
+font-size: 13px;
+}
+
+/* ссылки-кнопки */
+.link {
+background: none;
+border: none;
+color: var(--dark-blue-text);
+font-size: 12px;
+cursor: pointer;
+margin-top: 20px;
+text-decoration: none;
+padding: 2px 4px;             /* зона фокуса */
+border-radius: 6px;
+}
+.link:hover { text-decoration: underline; }
+.link:focus-visible {
+outline: 2px solid #c7d2fe;
+outline-offset: 2px;
+}
+
+.signupCard {
+background-color: #fff;
+border: 1px solid var(--separator-grey-color);
+text-align: center;
+padding: 20px;
+border-radius: 8px;
+}
+.signupText {
+font-size: 14px;
+text-decoration: none;
+color: var(--button-main-blue);
+font-weight: 600;
+}
+
+.subtitle {
+color: var(--grey-text);
+font-weight: 800;
+padding-bottom: 10px;
+font-size: var(--bigger-font-size);
+}
+.subtitleBlack {
+color: var(--main-text-color);
+font-weight: 800;
+padding-bottom: 10px;
+font-size: var(--bigger-font-size);
+}
+
+.policyText {
+font-size: var(--footer-font-size);
+color: var(--grey-text);
+}
+
+.termsBox {
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+
+/* блок «назад к логину» */
+.backToLogin {
+width: 100%;
+border: 1px solid var(--separator-grey-color);
+padding: 14px;
+text-align: center;
+border-radius: 8px;
+background: #fff;
+}
+.backToLoginLink {
+color: var(--main-text-color);
+text-decoration: none;
+font-weight: 600;
+transition: color 0.2s ease;
+padding: 2px 6px;
+border-radius: 6px;
+}
+.backToLoginLink:hover { color: var(--button-main-blue); }
+.backToLoginLink:focus-visible {
+outline: 2px solid #c7d2fe;
+outline-offset: 2px;
+}
+
+/* дополнительная ссылка без рамки */
+.linkWithoutBorder { padding-top: 16px; }
+
+/* адаптив: прячем картинку на узких, центрируем форму */
+@media (max-width: 960px) {
+.container { padding: 20px; gap: 20px; }
+.imageSection { display: none; }
+.formSection { max-width: 420px; flex-basis: 100%; }
+.previewImage { max-width: 100%; max-height: 48vh; }
+}
+
+/* уважение prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+* { transition: none !important; animation: none !important; }
+}

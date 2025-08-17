@@ -1,0 +1,134 @@
+.profilePage {
+  padding: 30px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profileHeader {
+  display: flex;
+  gap: 90px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 48px;
+  width: 100%;
+  max-width: 980px; /* чтобы контент не растягивался на ультрашироких */
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0; /* не даём переполняться длинным текстам */
+}
+
+.userInfo {
+  display: flex;
+  gap: 6px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.topRow h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.editBtn {
+  padding: 8px 60px;
+  background-color: #efefef;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.18s ease;
+}
+.editBtn:hover { background-color: #dbdbdb; }
+.editBtn:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 2px;
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+  font-size: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap; /* если не влезает */
+}
+
+.boldNumber { font-weight: 600; }
+
+.bio {
+  font-size: 14px;
+  color: #333;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.5;
+}
+.bio strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.bio a {
+  color: #00376b;
+  text-decoration: none;
+  word-break: break-all;
+}
+.bio a:hover { text-decoration: underline; }
+
+.bioBox {
+  display: flex;
+  align-items: end;
+}
+
+.editButtons {
+  display: flex;
+  gap: 24px;
+}
+
+/* если используется где-то отдельно */
+.saveBtn {
+  font-weight: 600;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  width: 100px;
+  background-color: var(--button-main-blue);
+  color: #fff;
+}
+
+/* Адаптив для узких экранов */
+@media (max-width: 900px) {
+  .profileHeader {
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 720px) {
+  .profileHeader {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .topRow { gap: 12px; }
+  .editBtn { padding: 8px 16px; }
+}
